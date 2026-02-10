@@ -1,44 +1,126 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 w-full bg-black/80 backdrop-blur-md z-50">
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-3 text-white">
-
-        <h1 className="text-xl md:text-2xl font-bold text-red-500">
-          SPIRIT
-        </h1>
-
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-2xl"
+    <>
+      {/* Top bar */}
+      <div
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          zIndex: 1000,
+          padding: "15px 20px",
+          display: "flex",
+          alignItems: "center",
+          background: "rgba(0,0,0,0.6)",
+          backdropFilter: "blur(6px)",
+        }}
+      >
+        {/* Hamburger icon */}
+        <div
           onClick={() => setOpen(!open)}
+          style={{
+            cursor: "pointer",
+            display: "flex",
+            flexDirection: "column",
+            gap: "5px",
+          }}
         >
-          ☰
-        </button>
-
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-10 text-lg">
-          <li className="cursor-pointer hover:text-red-400">Home</li>
-          <li className="cursor-pointer hover:text-red-400">Gallery</li>
-          <li className="cursor-pointer hover:text-red-400">Trailer</li>
-          <li className="cursor-pointer hover:text-red-400">Wallpapers</li>
-        </ul>
+          <span className="bar" />
+          <span className="bar" />
+          <span className="bar" />
+        </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Blur overlay */}
       {open && (
-        <ul className="md:hidden text-white bg-black px-6 pb-6 space-y-4 text-lg">
-          <li>Home</li>
-          <li>Gallery</li>
-          <li>Trailer</li>
-          <li>Wallpapers</li>
-        </ul>
+        <div
+          onClick={() => setOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.3)",
+            backdropFilter: "blur(8px)",
+            zIndex: 998,
+          }}
+        />
       )}
-    </nav>
+
+      {/* Left-side image menu */}
+      {open && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "260px",
+            height: "100vh",
+            backgroundImage: "url('/images/PoliceDress.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            padding: "80px 30px",
+            zIndex: 999,
+          }}
+        >
+          {/* Dark overlay for readability */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "rgba(0,0,0,0.6)",
+            }}
+          />
+
+          {/* Menu items */}
+          <div style={{ position: "relative", zIndex: 2 }}>
+            <Link href="/" onClick={() => setOpen(false)}>
+              <p className="nav-item">Home</p>
+            </Link>
+
+            {/* <Link href="/gallery" onClick={() => setOpen(false)}>
+              <p className="nav-item">Gallery</p>
+            </Link> */}
+
+            <Link href="/#trailer" onClick={() => setOpen(false)}>
+              <p className="nav-item">Trailer</p>
+            </Link>
+
+            <Link href="/#cast" onClick={() => setOpen(false)}>
+              <p className="nav-item">Cast</p>
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Styles */}
+      <style jsx>{`
+        .bar {
+          width: 26px;
+          height: 3px;
+          background: white;
+        }
+
+        .nav-item {
+          color: white;
+          font-size: 20px;
+          margin: 20px 0;
+          cursor: pointer;
+          transition: 0.3s;
+          text-align: left;
+        }
+
+        .nav-item:hover {
+          color: red;
+          transform: translateX(5px);
+        }
+      `}</style>
+    </>
   );
 }

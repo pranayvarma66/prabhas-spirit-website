@@ -1,23 +1,28 @@
 "use client";
 
+import { motion } from "framer-motion";
 import YouTube from "react-youtube";
 
 export default function Trailer() {
-
   return (
-    <section className="bg-black py-16 text-white px-4">
+    <section id="trailer" className="bg-black py-32 px-4 text-white text-center">
+      <motion.h2
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        className="text-3xl md:text-5xl mb-12 text-red-500"
+      >
+        Official Sound Story
+      </motion.h2>
 
-      <h2 className="text-2xl md:text-4xl text-center mb-10 text-red-500">
-        Spirit Sound Story
-      </h2>
-
-      <div className="max-w-4xl mx-auto aspect-video">
-        <YouTube
-          videoId="VCGVPiD4BP0"
-          className="w-full h-full"
-        />
-      </div>
-
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1 }}
+        className="max-w-5xl mx-auto aspect-video"
+      >
+        <YouTube videoId="VCGVPiD4BP0" className="w-full h-full" />
+      </motion.div>
     </section>
   );
 }

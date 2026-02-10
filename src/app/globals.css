@@ -7,3 +7,153 @@ body {
   scroll-behavior: smooth;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  position: relative;
+}
+
+body {
+  background: black;
+  font-family: system-ui, sans-serif;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeLogo {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade {
+  animation: fadeLogo 2s ease-in-out;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+  }
+}
+
+.countdown-glow {
+  animation: glowPulse 2s infinite ease-in-out;
+}
+
+@keyframes redGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+  }
+}
+
+@keyframes blueGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(0, 120, 255, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(0, 120, 255, 0.7);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(0, 120, 255, 0.2);
+  }
+}
+
+.glow-red {
+  animation: redGlow 2s infinite ease-in-out;
+}
+
+.glow-blue {
+  animation: blueGlow 2s infinite ease-in-out;
+}
+
+@keyframes redGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+  }
+}
+
+@keyframes blueGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(0, 120, 255, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(0, 120, 255, 0.7);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(0, 120, 255, 0.2);
+  }
+}
+
+.glow-red {
+  animation: redGlow 2s infinite ease-in-out;
+}
+
+.glow-blue {
+  animation: blueGlow 2s infinite ease-in-out;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(0deg);
+  }
+
+  50% {
+    transform: rotateX(90deg);
+  }
+
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.flip-anim {
+  display: inline-block;
+  animation: flip 0.5s ease;
+  transform-origin: bottom;
+}

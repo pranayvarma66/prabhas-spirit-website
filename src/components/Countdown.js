@@ -26,7 +26,7 @@ export default function Countdown() {
   }, []);
 
   return (
-    <section className="bg-black py-16 text-white text-center px-4">
+    <section className="bg-black py-20 text-white text-center px-4">
 
       <h2 className="text-2xl md:text-4xl mb-10 text-red-500">
         Spirit Release Countdown
